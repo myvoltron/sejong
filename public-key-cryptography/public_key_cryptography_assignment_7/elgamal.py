@@ -42,16 +42,11 @@ def generate_elgamal_keys(p: int, g: int) -> Tuple[int, int]:
 
 
 def encrypt_elgamal(p: int, g: int, e: int, message: str) -> Tuple[int, int, int, int]:
-    m = sum(ord(c) for c in message)  # 간단한 평문 숫자화
-    while True:
-        k = random.randint(2, p - 2)
-        Y1 = pow(g, k, p)
-        shared = pow(e, k, p)
-        if shared != 0:
-            break  # 유효한 공유키일 때만 탈출
-
-    Y2 = (m * shared) % p
-    return Y1, Y2, shared, m
+    k = random.randint(2, p - 2)
+    m = int.from_bytes(message.encode(), byteorder="big")
+    Y1 = pow(g, k, p)
+    Y2 = (m * pow(e, k, p)) % p
+    return Y1, Y2, k, m
 
 
 def decrypt_elgamal(p: int, x: int, Y1: int, Y2: int) -> str:
