@@ -1,10 +1,10 @@
-# xsh (assignment_3) — quick tests and notes
+# xsh (assignment3) — quick tests and notes
 
 This folder contains a small custom shell implementation (`xsh`) and a minimal smoke test script.
 
 Quick test runner
 
-Run from `dev/assignment_3` (ensure `./xsh` is built in that directory):
+Run from `assignment3` (ensure `./xsh` is built in that directory):
 
 ```bash
 ./tests/run_tests.sh
